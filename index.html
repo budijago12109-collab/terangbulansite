@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Biodata Saya</title>
+  <style>
+    body {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      margin: 0;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      color: #333;
+      overflow-x: hidden;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    body.dark {
+      background: #121212;
+      color: #eee;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      animation: fadeDown 1s ease;
+    }
+
+    section {
+      margin: 20px auto;
+      padding: 20px;
+      max-width: 800px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      animation: fadeUp 1s ease;
+      transition: transform 0.3s, background 0.5s;
+    }
+
+    body.dark section {
+      background: #1e1e1e;
+    }
+
+    section:hover {
+      transform: scale(1.03);
+    }
+
+    .profile-img {
+      display: block;
+      margin: 0 auto;
+      width: 120px;
+      border-radius: 50%;
+      animation: bounce 2s infinite;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #74ebd5;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 5px;
+    }
+
+    button:hover {
+      background: #4facfe;
+      transform: rotate(5deg);
+    }
+
+    @keyframes fadeUp {
+      from {opacity: 0; transform: translateY(30px);} 
+      to {opacity: 1; transform: translateY(0);} 
+    }
+
+    @keyframes fadeDown {
+      from {opacity: 0; transform: translateY(-30px);} 
+      to {opacity: 1; transform: translateY(0);} 
+    }
+
+    @keyframes bounce {
+      0%, 100% {transform: translateY(0);} 
+      50% {transform: translateY(-10px);} 
+    }
+
+    .emoji {
+      position: fixed;
+      font-size: 24px;
+      animation: float 10s linear infinite;
+    }
+
+    @keyframes float {
+      from {transform: translateY(100vh);} 
+      to {transform: translateY(-10vh);} 
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- Musik Background -->
+<audio id="bgMusic" autoplay loop muted>
+  <source src="intro.mpeg" type="audio/mpeg">
+  <p>Klik tombol musik jika suara tidak otomatis menyala 🎵</p>
+</audio>
+
+<div class="emoji" style="left:10%">✨</div>
+<div class="emoji" style="left:30%; animation-duration:8s">🎉</div>
+<div class="emoji" style="left:70%; animation-duration:12s">😄</div>
+
+<header>
+  <h1>Website Biodata</h1>
+  <p>Selamat datang di halaman pribadi saya</p>
+  <button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+  <button onclick="playMusic()">🎵 Play Musik</button>
+</header>
+
+<section>
+  <h2>Tentang Saya</h2>
+  <img src="ulan.jpeg" alt="Foto Saya" class="profile-img">
+  <p>Nama: A. Putri Wulan</p>
+  <p>Umur: 19 Tahun</p>
+  <p>Hobi: Membaca</p>
+</section>
+
+<section>
+  <h2>Deskripsi Prodi</h2>
+  <p>Prodi: Agribisnis Peternakan</p>
+  <p>
+    Saya memilih prodi ini karena Pada awalnya prodi ini merupakan prodi pilihan kedua saya saat SNBT. Saya tidak terlalu berharap bisa lolos disini karena saya berpikir 'unhas susah ubtuk dimasuki'. namun, pada saat hari H pengumuman saya tidak menyangka bisa lolos dalam Universitas Hasanuddin walau hanya pilihan kedua, saya tetap bersyukur.
+  </p>
+</section>
+
+<section>
+  <h2>Skill Saya</h2>
+  <ul>
+    <li>Membuat Cerpen</li>
+    <li>Roblox</li>
+    <li>Menggambar</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Kontak</h2>
+  <p>Email: aputriwulan01@gmail.com</p>
+  <button onclick="showMessage()">PILIH AKU</button>
+</section>
+
+<footer>
+  <p>© 2026 Biodata Saya</p>
+</footer>
+
+<script>
+  function showMessage() {
+    alert("✨ Terima kasih sudah mengunjungi website saya! 😄");
+  }
+
+  function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+  }
+
+  function playMusic() {
+    var music = document.getElementById("bgMusic");
+    music.play();
+  }
+
+    // 🔥 Auto unmute saat halaman dibuka
+  window.onload = function() {
+    var music = document.getElementById("bgMusic");
+    music.muted = false;
+    music.play().catch(() => {
+      console.log("Autoplay diblokir browser");
+    });
+  };
+</script>
+
+
+
+</body>
+</html>
